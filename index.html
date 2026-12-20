@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b35" />
+  <title>SkyCast — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-icon">☀</span> skycast</a>
+      <span class="top-note">WEATHER, MADE SIMPLE</span>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow">YOUR DAILY WEATHER UPDATE</p>
+        <h1>Know before<br><span>you go.</span></h1>
+        <p class="subheading">Clear forecasts to help you plan your day.</p>
+      </div>
+      <div class="search-area">
+        <form id="search-form" class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="city-input" type="search" placeholder="Search a city..." autocomplete="off" aria-label="Search city" />
+          <button type="submit">Search</button>
+        </form>
+        <button id="location-btn" class="location-btn" type="button">◎ Use my location</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status">Loading weather…</p>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <article class="current-card">
+        <div class="current-main">
+          <div>
+            <p class="card-label">CURRENT WEATHER</p>
+            <h2 id="place-name">Chuka, Kenya</h2>
+            <p id="local-date" class="muted"></p>
+          </div>
+          <div class="weather-symbol" id="current-icon">☀️</div>
+        </div>
+        <div class="temperature-row">
+          <div class="temperature"><span id="current-temp">--</span><sup>°C</sup></div>
+          <div class="condition-block">
+            <strong id="current-description">Clear sky</strong>
+            <span>Feels like <b id="feels-like">--°</b></span>
+          </div>
+        </div>
+        <div class="current-stats">
+          <div class="stat"><span class="stat-icon">💧</span><div><small>HUMIDITY</small><strong id="humidity">--%</strong></div></div>
+          <div class="stat"><span class="stat-icon">🌬️</span><div><small>WIND SPEED</small><strong id="wind">-- km/h</strong></div></div>
+          <div class="stat"><span class="stat-icon">🌡️</span><div><small>HIGH / LOW</small><strong id="high-low">--° / --°</strong></div></div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="section-heading"><div><p class="card-label">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="forecast-hint">Daily outlook</span></div>
+        <div id="forecast-list" class="forecast-list"></div>
+      </section>
+      <footer>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
